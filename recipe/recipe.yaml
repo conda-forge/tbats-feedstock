@@ -1,0 +1,49 @@
+context:
+  version: "1.2.1"
+
+package:
+  name: tbats
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/t/tbats/tbats-${{ version }}.tar.gz
+  sha256: 01f00c58b7bcbe20763132f721fca52f6024f3734b836af834f3a5d442d0ebfa
+
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - pip
+    - pytest
+    - python ${{ python_min }}.*
+    - setuptools >=77.0.3
+  run:
+    - numpy
+    - pmdarima
+    - python >=${{ python_min }}
+    - scikit-learn
+    - scipy
+
+tests:
+  - python:
+      imports:
+        - tbats
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/intive-DataScience/tbats
+  summary: BATS and TBATS for time series forecasting
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - hrzn
+    - tomasvanpottelbergh
+    - gnwhr
