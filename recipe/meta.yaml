@@ -1,13 +1,13 @@
 {% set name = "tbats" %}
-{% set version = "1.1.3" %}
+{% set version = "1.2.3" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/tbats-{{ version }}.tar.gz
-  sha256: dccd0d4cd9e2fde30bf19a944ee957d2f865975846284f48ce673992c4f5d89e
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/tbats-{{ version }}.tar.gz
+  sha256: e8608eef51d498641779b10f959e8d07ea448351ee64fdfcdd18d4054c3b7b0c
 
 build:
   noarch: python
